@@ -63,6 +63,16 @@ button{ font-family:inherit; cursor:pointer; }
   *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
 }
 
+/* -------------------------- SCROLL REVEAL (self-contained) --------------- */
+/* Replaces external AOS behavior so content can never get stuck invisible
+   if a CDN/scroll-listener fails. JS in script.js adds .in-view. */
+[data-aos]{ opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); will-change:opacity,transform; }
+[data-aos="fade-right"]{ transform:translateX(-34px); }
+[data-aos="fade-left"]{ transform:translateX(34px); }
+[data-aos="zoom-in"]{ transform:scale(.9); }
+[data-aos].in-view{ opacity:1 !important; transform:none !important; }
+@media (prefers-reduced-motion: reduce){ [data-aos]{ opacity:1; transform:none; } }
+
 /* -------------------------------- TYPE ----------------------------------- */
 h1,h2,h3,h4{ font-family:var(--f-display); letter-spacing:.5px; line-height:1.02; margin:0; text-transform:uppercase; }
 .eyebrow{
